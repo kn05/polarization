@@ -25,7 +25,7 @@ end
 
 # ╔═╡ 1d507942-f454-11f0-bd71-633347fa185b
 begin
-	Pkg.develop(path="/home/kimbell/Documents/PlutoUI.jl") 
+	Pkg.develop(path="../../PlutoUI.jl") 
 	using PlutoUI
 end
 
@@ -48,33 +48,38 @@ md"""
 # Combine: Make Custom Widget for Wave
 """
 
+# ╔═╡ e8895bb0-07c6-47b4-a0d5-8bdcb89dc30f
+round(0.2π, digits = 3)
+
 # ╔═╡ 3bb3ce8e-490b-40b2-83a9-2c3553961cf6
 function sin_wave()
 PlutoUI.combine() do Child
 	md"""
 	$(
-		Child("angle", Knob(0:0.2π:2π, default=0))
-	) 
+		Child("angle", Knob(0:round(0.2π, digits = 3):2π, default=0))  
+	)
 	A $(Child("A", Slider(1:10)))
-	ω $(Child("ω", Slider(0:0.2π:2π)))
+	
+	ω $(Child("ω", Slider(0:round(0.2π, digits = 3):2π)))
 	"""
 end
 end
 
 # ╔═╡ bfcad9ef-5593-4c5d-99ef-123d3d44ce06
-function plot_3d(xs, f) 
-	x_vals = xs
-	tuple_vals = f.(x_vals)
-	y_vals = getindex.(tuple_vals, 1) 
-	z_vals = getindex.(tuple_vals, 2)
-	
-	p = plot(x_vals, y_vals, z_vals, 
+function plot_3d(xs, f; kwargs...)
+    x_vals = xs
+    tuple_vals = f.(x_vals)
+    y_vals = getindex.(tuple_vals, 1) 
+    z_vals = getindex.(tuple_vals, 2)
+    
+    p = plot(x_vals, y_vals, z_vals; 
         label = :none, 
-		legend = :none,
+        legend = :none,
         xlabel = "x", ylabel = "y", zlabel = "z",
         lw = 2,            
         camera = (45, 30),
-        xlim = (0, 20), ylim = (-10, 10), zlim=(-10, 10)
+        xlim = (0, 20), ylim = (-10, 10), zlim=(-10, 10),
+        kwargs...
     )
 
     plot!(p, [0, 20], [0, 0], [0, 0], 
@@ -83,6 +88,8 @@ function plot_3d(xs, f)
         linestyle = :dash,
         lw = 1
     )
+    
+    return p
 end
 
 # ╔═╡ c0c5d0e1-a1ac-49d8-97d1-144e763b5807
@@ -92,14 +99,20 @@ end
 
 # ╔═╡ 151727b8-8c25-4cdc-ad23-f3765ce4f238
 begin
-	bond = @bind wave1 sin_wave()
+	bond1 = @bind wave1 sin_wave()
 	x_vals = 0:0.1:20
+end
+
+# ╔═╡ 1cc85e57-e9e6-4660-b7dd-2fd1715cf205
+begin
+	bond2 = @bind wave2 sin_wave()
+	"bond2"
 end
 
 # ╔═╡ 32e9ee29-9b28-4749-94e7-5bcf0b3ec59c
 PlutoUI.ExperimentalLayout.grid([
-    bond wave1
-	plot_3d(x_vals, x->func(x, wave1)) Text("")
+    bond1 bond2
+    plot_3d(x_vals, x->func(x, wave1).+func(x, wave2), size=(800, 800)) Text("")
 ])
 
 # ╔═╡ Cell order:
@@ -110,8 +123,10 @@ PlutoUI.ExperimentalLayout.grid([
 # ╟─625d7636-6406-4dae-b919-17af0661b051
 # ╠═aa1a0237-39f8-479a-8e3d-496a3c7b43c8
 # ╟─711c8fb8-50aa-47be-b0b8-cac020ce56c1
-# ╟─3bb3ce8e-490b-40b2-83a9-2c3553961cf6
-# ╟─bfcad9ef-5593-4c5d-99ef-123d3d44ce06
-# ╟─c0c5d0e1-a1ac-49d8-97d1-144e763b5807
-# ╟─151727b8-8c25-4cdc-ad23-f3765ce4f238
+# ╠═e8895bb0-07c6-47b4-a0d5-8bdcb89dc30f
+# ╠═3bb3ce8e-490b-40b2-83a9-2c3553961cf6
+# ╠═bfcad9ef-5593-4c5d-99ef-123d3d44ce06
+# ╠═c0c5d0e1-a1ac-49d8-97d1-144e763b5807
+# ╠═151727b8-8c25-4cdc-ad23-f3765ce4f238
+# ╟─1cc85e57-e9e6-4660-b7dd-2fd1715cf205
 # ╠═32e9ee29-9b28-4749-94e7-5bcf0b3ec59c

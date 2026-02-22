@@ -741,7 +741,7 @@ version = "1.2.2"
 
 [[deps.PlutoUI]]
 deps = ["AbstractPlutoDingetjes", "Base64", "ColorTypes", "Dates", "Downloads", "FixedPointNumbers", "Hyperscript", "HypertextLiteral", "IOCapture", "InteractiveUtils", "Logging", "MIMEs", "Markdown", "Plots", "Pluto", "Random", "Reexport", "URIs", "UUIDs"]
-path = "/home/kimbell/Documents/PlutoUI.jl"
+path = "../PlutoUI.jl"
 uuid = "7f904dfe-b85e-4ff6-b463-dae2292396a8"
 version = "0.7.78"
 
